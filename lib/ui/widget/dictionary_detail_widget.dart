@@ -1,4 +1,4 @@
-import 'package:engineering_dictionary/dbSerice/databaseModel/databaseModel.dart';
+import 'package:engineering_dictionary/dbService/databaseModel/databaseModel.dart';
 import 'package:flutter/cupertino.dart';
 
 class DictionaryDetailWidget

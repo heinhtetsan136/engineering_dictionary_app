@@ -1,5 +1,5 @@
-import 'package:engineering_dictionary/dbSerice/databaseModel/databaseModel.dart';
-import 'package:engineering_dictionary/dbSerice/db_service.dart';
+import 'package:engineering_dictionary/dbService/databaseModel/databaseModel.dart';
+import 'package:engineering_dictionary/dbService/db_service.dart';
 import 'package:flutter/cupertino.dart';
 
 class EngineeringProvider extends ChangeNotifier{
