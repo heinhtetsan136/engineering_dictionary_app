@@ -1,4 +1,5 @@
 import 'package:engineering_dictionary/ui/page/dictionary_page.dart';
+import 'package:engineering_dictionary/ui/page/setting_page.dart';
 import 'package:flutter/cupertino.dart';
 
 class HomePage extends StatefulWidget {
@@ -20,7 +21,7 @@ class _HomePageState extends State<HomePage> {
       ]),
       tabBuilder: (_,i){
         if(i==0){ return DictionaryPage();}
-        return Placeholder();
+        return SettingPage();
 
       },
     );

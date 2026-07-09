@@ -64,7 +64,7 @@ class _DictionaryPageState
                       ),
                     );
                   }
-                  return dictionaryListWidget(models: models);
+                  return DictionaryListWidget(models: models);
                 },
               ),
             ),

@@ -11,4 +11,7 @@ class EngineeringProvider extends ChangeNotifier{
     notifyListeners();
 
   }
+  void clearAllFavourite()async{
+    await dbService.clearFav();
+  }
 }

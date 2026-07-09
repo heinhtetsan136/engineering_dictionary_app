@@ -3,8 +3,8 @@ import 'package:engineering_dictionary/ui/widget/dictionary_detail_widget.dart';
 import 'package:flutter/cupertino.dart';
 
 
-class dictionaryListWidget extends StatelessWidget {
-  const dictionaryListWidget({
+class DictionaryListWidget extends StatelessWidget {
+  const DictionaryListWidget({
     super.key,
     required this.models,
   });
