@@ -43,7 +43,7 @@ class _DictionaryPageState
             Expanded(
               child: Consumer<EngineeringProvider>(
                 builder: (_, provider, child) {
-                  final List<Databasemodel>
+                  final List<DatabaseModel>
                   models = provider.models;
                   if (models.isEmpty) {
                     return Center(

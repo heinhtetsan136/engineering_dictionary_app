@@ -29,10 +29,21 @@ class DbService {
     }
     db=await openDatabase(file.path);
   }
-  Future<List<Databasemodel>> search(String keyword,[int limit=20])async{
+  Future<List<DatabaseModel>> search(String keyword,[int limit=20])async{
     final listOfMap=await db.rawQuery('select * from $_tableName where eng Like ? limit ?',["$keyword%",limit]);
     return listOfMap.map((e){
-      return Databasemodel.fromJson(e);
+      return DatabaseModel.fromJson(e);
     }).toList();
+  }
+  Future<int?> getFav(int id)async{
+    final listOfMap=await db.rawQuery("select favourite from $_tableName where id=?",[id]);
+    if(listOfMap.isNotEmpty){
+      return listOfMap[0]["favourite"] as int?;
+    }
+    return null;
+  }
+  Future<int> updateFav(int id,int fav)async{
+    final result= await db.rawUpdate("update $_tableName set favourite=? where id=?",[fav,id]);
+    return result;
   }
 }

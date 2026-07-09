@@ -1,9 +1,11 @@
 import 'package:engineering_dictionary/dbService/databaseModel/databaseModel.dart';
+import 'package:engineering_dictionary/provider/detail_provider.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class DictionaryDetailWidget
     extends StatefulWidget {
-  final Databasemodel databasemodel;
+  final DatabaseModel databasemodel;
   DictionaryDetailWidget({
     super.key,
     required this.databasemodel,
@@ -17,12 +19,40 @@ class DictionaryDetailWidget
 class _DictionaryDetailWidgetState
     extends State<DictionaryDetailWidget> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((
+      _,
+    ) {
+      Provider.of<DetailProvider>(
+        context,
+        listen: false,
+      ).getFav(widget.databasemodel.id);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final model = widget.databasemodel;
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
         middle: Text(model.eng),
-        trailing: Icon(CupertinoIcons.heart),
+        trailing: Consumer<DetailProvider>(
+          builder: (_,provider,child) {
+            int newFav=provider.favourite==1? 0:1;
+            return GestureDetector(
+              onTap: () {
+
+                Provider.of<DetailProvider>(
+                  context,
+                  listen: false,
+                ).updateFav(model.id, newFav);
+              },
+              child:provider.favourite == 1? Icon(CupertinoIcons.heart_fill):Icon(CupertinoIcons.heart) ,
+            );
+          }
+        ),
       ),
       child: ListView(
         children: [
@@ -47,13 +77,14 @@ class _DictionaryDetailWidgetState
               ),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  CrossAxisAlignment.start,
               children: [
                 Text(
                   "English Definition",
                   style: TextStyle(fontSize: 11),
                 ),
-                SizedBox(height: 8,),
+                SizedBox(height: 8),
                 Text(
                   model.eng,
                   style: TextStyle(
@@ -67,8 +98,11 @@ class _DictionaryDetailWidgetState
           ),
           Container(
             padding: EdgeInsets.all(8),
-            color: CupertinoColors.systemBackground.resolveFrom(context),
-              child: Text(model.type)),
+            color: CupertinoColors
+                .systemBackground
+                .resolveFrom(context),
+            child: Text(model.type),
+          ),
           Container(
             padding: EdgeInsets.all(8),
             margin: EdgeInsets.fromLTRB(
@@ -90,13 +124,14 @@ class _DictionaryDetailWidgetState
               ),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  CrossAxisAlignment.start,
               children: [
                 Text(
                   "Myanmar မြန်မာဘာသာ",
                   style: TextStyle(fontSize: 11),
                 ),
-                SizedBox(height: 8,),
+                SizedBox(height: 8),
                 Text(
                   model.myan.split("~~~")[0],
                   style: TextStyle(

@@ -3,7 +3,7 @@ import 'package:engineering_dictionary/dbService/db_service.dart';
 import 'package:flutter/cupertino.dart';
 
 class EngineeringProvider extends ChangeNotifier{
-  List<Databasemodel> models=[];
+  List<DatabaseModel> models=[];
   final DbService dbService=DbService();
   void search(String keyWord)async{
     final result=await dbService.search(keyWord);

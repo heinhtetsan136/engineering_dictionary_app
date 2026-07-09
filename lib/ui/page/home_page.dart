@@ -15,7 +15,7 @@ class _HomePageState extends State<HomePage> {
     return CupertinoTabScaffold(
       tabBar: CupertinoTabBar(items: [
         BottomNavigationBarItem(icon: Icon(CupertinoIcons.book)),
-        BottomNavigationBarItem(icon: Icon(CupertinoIcons.book_fill)),
+
         BottomNavigationBarItem(icon: Icon(CupertinoIcons.settings_solid)),
       ]),
       tabBuilder: (_,i){

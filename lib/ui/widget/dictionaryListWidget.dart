@@ -9,7 +9,7 @@ class dictionaryListWidget extends StatelessWidget {
     required this.models,
   });
 
-  final List<Databasemodel> models;
+  final List<DatabaseModel> models;
 
   @override
   Widget build(BuildContext context) {

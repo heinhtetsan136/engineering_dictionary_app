@@ -1,19 +1,19 @@
-class Databasemodel {
+class DatabaseModel {
   final int id;
   final String eng, myan, type;
   final int? fav;
 
-  Databasemodel({
+  DatabaseModel({
     required this.id,
     required this.eng,
     required this.myan,
     required this.type,
     required this.fav,
   });
-  factory Databasemodel.fromJson(
+  factory DatabaseModel.fromJson(
     Map<String, dynamic> json,
   ) {
-    return Databasemodel(
+    return DatabaseModel(
       id: json["id"],
       eng: json["eng"],
       myan: json["myan"],
