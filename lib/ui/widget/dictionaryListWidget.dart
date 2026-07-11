@@ -1,12 +1,15 @@
 import 'package:engineering_dictionary/dbService/databaseModel/databaseModel.dart';
+import 'package:engineering_dictionary/provider/favourite_provider.dart';
 import 'package:engineering_dictionary/ui/widget/dictionary_detail_widget.dart';
 import 'package:flutter/cupertino.dart';
-
+import 'package:provider/provider.dart';
 
 class DictionaryListWidget extends StatelessWidget {
+  final bool isFav;
   const DictionaryListWidget({
     super.key,
     required this.models,
+   this.isFav=false
   });
 
   final List<DatabaseModel> models;
@@ -20,10 +23,13 @@ class DictionaryListWidget extends StatelessWidget {
       itemBuilder: (_, i) {
         final model = models[i];
         return GestureDetector(
-          onTap: (){
-            Navigator.push(context, CupertinoPageRoute(builder: (_){
+          onTap: ()async{
+          await  Navigator.push(context, CupertinoPageRoute(builder: (_){
               return DictionaryDetailWidget(databasemodel: model,);
             }));
+          if(isFav){
+            Provider.of<FavouriteProvider>(context,listen: false).get();
+          }
           },
           child: Container(
 

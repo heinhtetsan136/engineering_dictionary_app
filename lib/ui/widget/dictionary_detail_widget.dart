@@ -39,19 +39,24 @@ class _DictionaryDetailWidgetState
       navigationBar: CupertinoNavigationBar(
         middle: Text(model.eng),
         trailing: Consumer<DetailProvider>(
-          builder: (_,provider,child) {
-            int newFav=provider.favourite==1? 0:1;
+          builder: (_, provider, child) {
+            int newFav = provider.favourite == 1
+                ? 0
+                : 1;
             return GestureDetector(
               onTap: () {
-
                 Provider.of<DetailProvider>(
                   context,
                   listen: false,
                 ).updateFav(model.id, newFav);
               },
-              child:provider.favourite == 1? Icon(CupertinoIcons.heart_fill):Icon(CupertinoIcons.heart) ,
+              child: provider.favourite == 1
+                  ? Icon(
+                      CupertinoIcons.heart_fill,
+                    )
+                  : Icon(CupertinoIcons.heart),
             );
-          }
+          },
         ),
       ),
       child: ListView(

@@ -27,7 +27,7 @@ class _FavouritePageState extends State<FavouritePage> {
         ),
         child:SafeArea(
           child: Consumer<FavouriteProvider>(builder: (_,p,__){
-                return DictionaryListWidget(models: p.models);
+                return DictionaryListWidget(models: p.models,isFav: true,);
               }),
         ) );
   }
